@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Erwan Albert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a night-blue lab bench. One column of framed panels, the three
+   motor phases U / V / W (green, white, yellow like the sockets on the PCB)
+   run through the page as the only bright colours. Single theme by choice. */
+:root{
+  color-scheme:dark;
+  --bg:#050b1c;
+  --bg-2:#0a1631;
+  --panel:#0e1d3d;
+  --panel-2:#12254c;
+  --line:rgba(132,168,255,.18);
+  --line-strong:rgba(132,168,255,.38);
+  --text:#e9effc;
+  --muted:#9eb1d6;
+  --accent:#58a6ff;
+  --accent-2:#8fe3ff;
+  --u:#4fdc8c;
+  --v:#f3f6ff;
+  --w:#ffd053;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --radius:18px;
+  --gutter:clamp(16px,4vw,40px);
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--body);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 600px at 85% -10%,rgba(60,120,255,.28),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(40,90,220,.20),transparent 60%),
+    linear-gradient(180deg,#050b1c 0%,#081330 45%,#050b1c 100%);
+  background-attachment:fixed;
+}
+img,video{max-width:100%;display:block}
+a{color:var(--accent-2)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,11,28,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.brand i{display:inline-flex;gap:3px}
+.brand i b{width:6px;height:18px;border-radius:3px;display:block}
+.brand i b:nth-child(1){background:var(--u)}
+.brand i b:nth-child(2){background:var(--v);height:12px;align-self:center}
+.brand i b:nth-child(3){background:var(--w)}
+.links{display:flex;gap:4px}
+.links button{background:none;border:0;padding:8px 12px;border-radius:999px;color:var(--muted);font-size:.93rem;transition:color .2s,background .2s}
+.links button:hover{color:var(--text);background:rgba(132,168,255,.12)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;font-size:.9rem}
+@media (max-width:720px){
+  .menu-btn{display:block}
+  .links{position:absolute;top:62px;left:0;right:0;flex-direction:column;padding:10px var(--gutter) 16px;
+    background:rgba(6,13,32,.97);border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex}
+  .links button{text-align:left;padding:12px 10px;font-size:1rem}
+}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.on{display:block;animation:viewIn .5s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(48px,9vw,110px) 0 clamp(56px,8vw,96px);overflow:hidden}
+#waves{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,64px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border:1px solid var(--line-strong);
+  border-radius:999px;background:rgba(14,29,61,.7);font-size:.88rem;color:var(--text)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--u);box-shadow:0 0 0 0 rgba(79,220,140,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,220,140,0)}100%{box-shadow:0 0 0 0 rgba(79,220,140,0)}}
+.hero h1{font-size:clamp(2.7rem,9vw,5.6rem);font-weight:800;margin:22px 0 18px}
+.hero h1 span{display:block;background:linear-gradient(92deg,#fff 0%,#9cc8ff 55%,#58a6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.05rem,2.2vw,1.28rem);color:var(--muted);max-width:56ch}
+.lede strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid var(--line-strong);
+  background:rgba(14,29,61,.6);font-weight:600;font-size:.98rem;text-decoration:none;color:var(--text);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,#2f7df6,#58a6ff);border-color:transparent;color:#041026;box-shadow:0 10px 30px -10px rgba(88,166,255,.8)}
+.btn.primary:hover{box-shadow:0 14px 36px -8px rgba(88,166,255,.95)}
+.portrait{width:clamp(150px,22vw,230px);aspect-ratio:2/3;border-radius:24px;overflow:hidden;position:relative;
+  border:1px solid var(--line-strong);box-shadow:0 30px 80px -30px rgba(40,110,255,.9);transform:rotate(2.5deg)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,11,28,.75))}
+@media (max-width:720px){
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{order:-1;width:112px;border-radius:18px;transform:rotate(-2deg)}
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(48px,7vw,88px) 0}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(24px,4vw,40px);max-width:70ch}
+.sec-head h2{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:700}
+.sec-head p{color:var(--muted)}
+.panel{background:linear-gradient(160deg,rgba(18,37,76,.85),rgba(10,22,49,.85));border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+
+/* reveal: only elements below the fold are held back, and only when JS runs */
+.pre{opacity:0;transform:translateY(26px)}
+.rev{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.about p+p{margin-top:14px}
+.about .panel p{color:var(--muted)}
+.about .panel p strong{color:var(--text);font-weight:600}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(10,22,49,.6)}
+.fact b{font-family:var(--mono);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);min-width:92px}
+.fact span{font-size:.97rem}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+/* formation */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(10,22,49,.6)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.stat span{color:var(--muted);font-size:.9rem}
+.form-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.form-grid h3{font-size:1.25rem;margin-bottom:10px}
+.form-grid p{color:var(--muted)}
+.tracks{display:grid;gap:10px;margin-top:18px}
+.track{display:flex;gap:14px;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+.track b{font-family:var(--mono);font-weight:500;color:var(--text);min-width:38px}
+.track.mine{border-color:var(--w);background:linear-gradient(90deg,rgba(255,208,83,.14),transparent);color:var(--text)}
+.track.mine b{color:var(--w)}
+.track em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--w);white-space:nowrap}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.comp div{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(10,22,49,.6)}
+.comp b{display:block;font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.08em;color:var(--accent-2)}
+.comp span{font-size:.9rem;color:var(--muted)}
+.comp .eme b{color:var(--w)}
+.fiche-btn{margin-top:18px;display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(10,22,49,.6);transition:border-color .2s,transform .2s}
+.fiche-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fiche-btn img{width:54px;height:76px;object-fit:cover;border-radius:6px}
+.fiche-btn b{display:block}
+.fiche-btn span{color:var(--muted);font-size:.88rem}
+@media (max-width:820px){.form-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:16px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),rgba(88,166,255,.08))}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-30px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl-item.now::before{background:var(--accent);box-shadow:0 0 0 6px rgba(88,166,255,.18)}
+.tl-item h3{font-size:1.2rem;margin:6px 0 6px}
+.tl-item p,.tl-item li{color:var(--muted);font-size:.97rem}
+.tl-item ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--accent-2)}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(160deg,rgba(18,37,76,.9),rgba(10,22,49,.9));transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 30px 60px -30px rgba(60,130,255,.85)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,22,49,.95))}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.4rem}
+.card p{color:var(--muted);font-size:.96rem}
+.card .go{margin-top:auto;padding-top:8px;color:var(--accent-2);font-weight:600;font-size:.93rem;display:flex;gap:6px;align-items:center}
+.card .go::after{content:"→";transition:transform .25s}
+.card:hover .go::after{transform:translateX(5px)}
+.card.big{grid-column:1/-1;flex-direction:row}
+.card.big .card-media{flex:1.15;aspect-ratio:auto;min-height:320px}
+.card.big .card-media::after{background:linear-gradient(90deg,transparent 55%,rgba(12,26,56,.95))}
+.card.big .card-body{flex:1;justify-content:center;padding:30px}
+.card.big h3{font-size:clamp(1.6rem,3vw,2.1rem)}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(5,11,28,.8);border:1px solid var(--line-strong)}
+.badge.live{color:var(--w);border-color:rgba(255,208,83,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:.72rem;padding:4px 9px;border-radius:8px;background:rgba(88,166,255,.12);border:1px solid var(--line);color:var(--text)}
+/* drawn card visuals for projects without photos yet */
+.sketch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:18px;flex-wrap:wrap;
+  background:
+    linear-gradient(rgba(132,168,255,.07) 1px,transparent 1px) 0 0/100% 22px,
+    linear-gradient(90deg,rgba(132,168,255,.07) 1px,transparent 1px) 0 0/22px 100%,
+    radial-gradient(400px 200px at 50% 40%,rgba(60,120,255,.3),transparent 70%),var(--bg-2)}
+.sketch span{font-family:var(--mono);font-size:.74rem;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:rgba(5,11,28,.75);white-space:nowrap}
+.sketch i{color:var(--accent);font-style:normal}
+@media (max-width:820px){
+  .cards{grid-template-columns:1fr}
+  .card.big{flex-direction:column}
+  .card.big .card-media{min-height:0;aspect-ratio:16/11;flex:none}
+  .card.big .card-media::after{background:linear-gradient(180deg,transparent 45%,rgba(10,22,49,.95))}
+  .card.big .card-body{padding:20px 22px 22px}
+}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skills h3{font-size:1.1rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.skills h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,var(--accent))}
+.skills ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--muted);font-size:.96rem}
+.skills li{padding-left:16px;position:relative}
+.skills li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--line-strong)}
+@media (max-width:820px){.skills{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:left;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;
+  background:linear-gradient(135deg,rgba(47,125,246,.35),rgba(14,29,61,.9) 60%);border-color:var(--line-strong)}
+.contact h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.contact p{color:var(--muted);margin-top:10px}
+.mail{display:grid;gap:10px}
+.mail code{font-family:var(--mono);font-size:.92rem;padding:13px 14px;border-radius:12px;background:rgba(5,11,28,.7);border:1px solid var(--line);overflow-wrap:anywhere;color:var(--text)}
+.mail .row{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:40px}
+
+/* ---------- project page ---------- */
+.back{display:inline-flex;gap:8px;align-items:center;background:none;border:0;color:var(--muted);padding:6px 0;margin:26px 0 6px;font-size:.95rem}
+.back:hover{color:var(--text)}
+.p-hero{padding:18px 0 34px}
+.p-hero h1{font-size:clamp(2.1rem,6.5vw,4rem);font-weight:800;margin:14px 0 14px}
+.p-hero .lede{max-width:62ch}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.meta div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(10,22,49,.6)}
+.meta b{display:block;font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin-bottom:3px}
+.meta span{font-size:.95rem}
+@media (max-width:820px){.meta{grid-template-columns:1fr 1fr}}
+.p-sec{padding:clamp(26px,4vw,44px) 0}
+.p-sec>h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.split.media-left{grid-template-columns:.9fr 1.1fr}
+@media (max-width:820px){.split,.split.media-left{grid-template-columns:1fr}}
+.prose p{color:var(--muted)}
+.prose p+p{margin-top:12px}
+.prose strong{color:var(--text);font-weight:600}
+.frame{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--bg-2);padding:0;display:block;width:100%}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+button.frame:hover img{transform:scale(1.04)}
+.frame figcaption,.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-size:.86rem;text-align:left;
+  background:linear-gradient(180deg,transparent,rgba(5,11,28,.92));color:var(--text)}
+.frame .zoom{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(5,11,28,.75);border:1px solid var(--line-strong)}
+/* signal chain */
+.chain{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.node{flex:1 1 150px;padding:16px;border:1px solid var(--line-strong);border-radius:14px;background:rgba(10,22,49,.7)}
+.node b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}
+.node span{color:var(--muted);font-size:.88rem}
+.node.key{border-color:var(--accent);background:linear-gradient(160deg,rgba(47,125,246,.28),rgba(10,22,49,.8))}
+.arrow{align-self:center;color:var(--accent);font-size:1.3rem}
+@media (max-width:620px){.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
+/* signals list */
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sig .panel h3{font-size:1.1rem;margin:10px 0 6px}
+.sig .panel p{color:var(--muted);font-size:.94rem}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+@media (max-width:820px){.sig{grid-template-columns:1fr}}
+/* scope */
+.scope{padding:0;overflow:hidden}
+.scope-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;background:rgba(5,11,28,.6)}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;font-size:.88rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#041026;font-weight:600}
+#scope{display:block;width:100%;height:240px;background:#030817}
+.scope-note{padding:12px 18px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* steps */
+.steps{display:grid;gap:20px;counter-reset:s}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.step:nth-child(even) .frame{order:2}
+.step .txt{counter-increment:s}
+.step .txt::before{content:"Étape " counter(s);font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2)}
+.step h3{font-size:1.4rem;margin:8px 0 10px}
+.step p{color:var(--muted)}
+.step p+p{margin-top:10px}
+.step .frame{aspect-ratio:4/3}
+@media (max-width:820px){.step{grid-template-columns:1fr}.step:nth-child(even) .frame{order:0}}
+/* video */
+.video-wrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:center}
+.video{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(60,130,255,.9);aspect-ratio:9/16;background:#000}
+.video video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;background:linear-gradient(180deg,rgba(5,11,28,.1),rgba(5,11,28,.55))}
+.play span{width:74px;height:74px;border-radius:50%;background:rgba(88,166,255,.95);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(88,166,255,.22);transition:transform .25s}
+.play:hover span{transform:scale(1.08)}
+.play span::after{content:"";border-left:22px solid #041026;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.video.playing .play{display:none}
+.shots{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.shots li{display:flex;gap:12px;color:var(--muted);font-size:.96rem}
+.shots li b{font-family:var(--mono);font-weight:500;color:var(--accent-2);font-size:.82rem;min-width:44px;padding-top:2px}
+@media (max-width:820px){.video-wrap{grid-template-columns:1fr}.video{max-width:340px;margin:0 auto;width:100%}}
+.todo{border-style:dashed;color:var(--muted);font-size:.95rem}
+.todo b{color:var(--text)}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px 0 10px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,7,18,.94);display:none;align-items:center;justify-content:center;padding:56px 12px 64px}
+.lb.on{display:flex;animation:viewIn .25s ease both}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+.lb button{position:absolute;background:rgba(14,29,61,.9);border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;font-size:.92rem}
+.lb .x{top:12px;right:12px}
+.lb .pv{bottom:14px;left:12px}
+.lb .nx{bottom:14px;right:12px}
+.lb .cp{position:absolute;bottom:20px;left:110px;right:110px;text-align:center;color:var(--muted);font-size:.85rem}
+
+
+/* ===== v2 : fonds, animations ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:60;background:linear-gradient(90deg,var(--u),var(--accent),var(--w))}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:520px;height:520px;background:#1f5eff;top:-160px;right:-120px}
+.aurora i:nth-child(2){width:420px;height:420px;background:#0c8a9e;top:45%;left:-180px;animation-duration:28s;animation-delay:-6s;opacity:.3}
+.aurora i:nth-child(3){width:460px;height:460px;background:#3a2bd6;bottom:-200px;right:10%;animation-duration:34s;animation-delay:-12s;opacity:.32}
+@keyframes drift{to{transform:translate(-80px,90px) scale(1.25)}}
+section{position:relative}
+section>.wrap{position:relative;z-index:1}
+section.bg-grid::before,section.bg-dots::before,section.bg-band::before{content:"";position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
+section.bg-grid::before{background:linear-gradient(rgba(132,168,255,.09) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(132,168,255,.09) 1px,transparent 1px) 0 0/34px 100%,linear-gradient(180deg,rgba(12,36,92,.55),rgba(12,36,92,.55))}
+section.bg-dots::before{background:radial-gradient(rgba(143,227,255,.22) 1.2px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,rgba(8,44,70,.5),rgba(8,44,70,.5))}
+section.bg-band::before{background:linear-gradient(120deg,rgba(47,125,246,.24),rgba(58,43,214,.22) 50%,rgba(12,138,158,.22));background-size:200% 200%;animation:pan 16s ease-in-out infinite alternate}
+@keyframes pan{to{background-position:100% 100%}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(10,22,49,.55);padding:14px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:flex;width:max-content;animation:slide 40s linear infinite;font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marquee span{padding:0 19px}
+.marquee span::after{content:"◆";color:var(--accent);margin-left:38px;font-size:.6rem;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero h1 span{background-image:linear-gradient(92deg,#fff 0%,#9cc8ff 25%,#58a6ff 50%,#9cc8ff 75%,#fff 100%);background-size:200% 100%;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.rot{margin-top:18px;font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,2.6vw,1.5rem);display:flex;gap:.35em;flex-wrap:wrap;align-items:baseline}
+.rot b{display:inline-block;color:var(--w);min-width:6.2em;border-bottom:2px solid rgba(255,208,83,.5)}
+.rot b.swap{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+.card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(143,227,255,.17),transparent 60%)}
+.card:hover::before{opacity:1}
+.card.big{border:1.5px solid transparent;
+  background:linear-gradient(160deg,#12254c,#0a1631) padding-box,conic-gradient(from var(--ang),var(--u),var(--accent),var(--w),var(--accent),var(--u)) border-box;animation:spin 7s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.card.hide{display:none}
+.card.pop{animation:viewIn .45s ease both}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:1px solid var(--line-strong);background:rgba(10,22,49,.6);padding:8px 16px;border-radius:999px;font-size:.9rem;color:var(--muted);transition:all .2s}
+.filters button:hover{color:var(--text);border-color:var(--accent)}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#041026;font-weight:600}
+.view{position:relative}
+.view[data-tone]::before{content:"";position:absolute;top:0;left:0;right:0;height:620px;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 70% at 80% 0%,var(--tone),transparent 70%),radial-gradient(45% 55% at 0% 12%,var(--tone2,transparent),transparent 70%)}
+.sec-head h2::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:14px;background:linear-gradient(90deg,var(--u),var(--accent),var(--w))}
+/* télérupteur demo */
+.demo{display:grid;gap:22px;justify-items:center;text-align:center;background:radial-gradient(420px 220px at 50% 0%,rgba(255,208,83,.12),transparent 70%),linear-gradient(160deg,rgba(18,37,76,.85),rgba(10,22,49,.85))}
+.lamps,.pushes{display:flex;gap:clamp(18px,6vw,54px);justify-content:center}
+.lamps i{width:clamp(54px,14vw,78px);aspect-ratio:1;border-radius:50%;background:#1b2a4d;border:2px solid var(--line-strong);transition:background .25s,box-shadow .35s}
+.demo.lit .lamps i{background:radial-gradient(circle at 40% 35%,#fff,#ffe9a8 55%,#ffd053);border-color:#ffe9a8;box-shadow:0 0 0 8px rgba(255,208,83,.12),0 0 60px 12px rgba(255,208,83,.55)}
+.relay{display:flex;align-items:center;gap:12px;padding:10px 18px;border:1px solid var(--line-strong);border-radius:12px;background:rgba(5,11,28,.7);font-family:var(--mono);font-size:.82rem}
+.relay em{font-style:normal;width:38px;height:20px;border-radius:999px;background:#1b2a4d;position:relative;transition:background .2s}
+.relay em::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.demo.lit .relay em{background:rgba(79,220,140,.3)}
+.demo.lit .relay em::after{transform:translateX(18px);background:var(--u)}
+.relay.tick{animation:tick .25s}
+@keyframes tick{50%{transform:scale(1.06);border-color:var(--w)}}
+.push{width:clamp(62px,16vw,84px);aspect-ratio:1;border-radius:14px;border:1px solid var(--line-strong);background:linear-gradient(160deg,#f3f6ff,#c9d4ee);display:grid;place-items:center;box-shadow:0 8px 0 -2px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.push::after{content:"";width:58%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#fff,#dfe6f6);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.25)}
+.push:active{transform:translateY(5px);box-shadow:0 3px 0 -2px rgba(0,0,0,.35)}
+.demo p{color:var(--muted);font-size:.9rem;max-width:52ch}
+/* tableau */
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.heads .panel h3{font-size:1.1rem;margin:8px 0 6px}
+.heads .panel p{color:var(--muted);font-size:.94rem}
+@media (max-width:820px){.heads{grid-template-columns:1fr}}
+.board{padding:18px;background:linear-gradient(180deg,#e9e2cf,#d9d0b8);border-color:#b9ae90;color:#1a2238}
+.board-title{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#5b5540;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.breakers{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.brk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 10px;border-radius:8px;border:1px solid #b5ad98;background:#f6f3ea;color:#1a2238;text-align:center;transition:opacity .2s,transform .15s}
+.brk:hover{transform:translateY(-2px)}
+.brk b{font-family:var(--mono);font-size:.72rem;font-weight:500;color:#5b5540}
+.brk strong{font-family:var(--display);font-size:1.1rem}
+.brk i{width:22px;height:34px;border-radius:5px;background:#c9c2ad;position:relative;display:block}
+.brk i::after{content:"";position:absolute;left:3px;right:3px;top:3px;height:14px;border-radius:3px;background:#2a3c6e;transition:transform .18s}
+.brk[aria-pressed="false"] i::after{transform:translateY(14px);background:#8a8372}
+.brk[aria-pressed="false"]{opacity:.55}
+.brk span{font-size:.74rem;line-height:1.25;color:#3c4257;min-height:2.5em}
+.frame.paper{background:#fff}
+.frame.paper img{object-fit:contain}
+/* linkedin */
+.social{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.social[hidden]{display:none}
+.qr{width:132px;height:132px;padding:8px;border-radius:14px;background:#fff}
+.qr svg{width:100%;height:100%;display:block}
+.social h3{font-size:1.25rem;margin-bottom:6px}
+.social p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pre{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <button class="brand" data-home aria-label="Retour à l'accueil"><i aria-hidden="true"><b></b><b></b><b></b></i>Erwan Albert</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Sections">
+      <button data-go="apropos">À propos</button>
+      <button data-go="formation">Formation</button>
+      <button data-go="parcours">Parcours</button>
+      <button data-go="projets">Projets</button>
+      <button data-go="competences">Compétences</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= ACCUEIL ======================= -->
+<main class="view on" id="v-home">
+
+  <div class="hero">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status">En recherche d'alternance · Alès / Montpellier</span>
+        <h1>Erwan Albert<span>Génie électrique &amp; énergie</span></h1>
+        <p class="lede">Étudiant en <strong>2<sup>e</sup> année de BUT GEII</strong> à l'IUT de Montpellier-Sète, parcours <strong>Électricité et Maîtrise de l'Énergie</strong>.</p>
+        <p class="rot">Je <b id="rot">conçois</b> des systèmes électriques.</p>
+        <div class="cta">
+          <button class="btn primary" data-go="projets">Voir mes projets</button>
+          <button class="btn" data-go="contact">Me contacter</button>
+        </div>
+      </div>
+      <div class="portrait"><img src="media/erwan.jpg" alt="Portrait d'Erwan Albert" width="278" height="418"></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+  <section id="apropos">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="mono">01 · À propos</span><h2>Passionné par l'électricité et l'informatique industrielle</h2></div>
+      <div class="about">
+        <div class="panel rev">
+          <p>Après un <strong>bac STI2D spécialité Énergie et Environnement</strong> à Alès, j'ai rejoint le BUT Génie Électrique et Informatique Industrielle à Montpellier en septembre 2025. J'y ai choisi le parcours <strong>EME</strong> pour me spécialiser dans la production, la conversion et la gestion de l'énergie électrique.</p>
+          <p>Ce que j'aime dans cette formation, c'est le concret : étudier un système, concevoir la carte qui va avec, la câbler, puis vérifier à l'oscilloscope que tout fonctionne comme prévu.</p>
+          <p>Mon stage chez <strong>Enedis</strong> m'a donné un premier regard sur le terrain et sur l'exploitation du réseau électrique. Je cherche aujourd'hui une <strong>alternance</strong> pour acquérir une expérience professionnelle solide.</p>
+        </div>
+        <div class="facts">
+          <div class="fact rev"><b>Formation</b><span>BUT GEII, 2<sup>e</sup> année, parcours EME</span></div>
+          <div class="fact rev"><b>Lieu</b><span>IUT de Montpellier-Sète</span></div>
+          <div class="fact rev"><b>Expérience</b><span>Stage Enedis, exploitation des réseaux (2024)</span></div>
+          <div class="fact rev"><b>Objectif</b><span>Alternance en électricité et énergie</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formation" class="bg-grid">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="mono">02 · Formation</span><h2>Le BUT GEII, en bref</h2>
+        <p>Le Bachelor Universitaire de Technologie Génie Électrique et Informatique Industrielle est un diplôme en trois ans (bac+3, grade licence). Il forme des techniciens supérieurs polyvalents, capables de gérer des installations électriques, de concevoir et programmer des cartes électroniques, et d'automatiser des processus industriels.</p></div>
+      <div class="stats">
+        <div class="stat rev"><b data-count="3">3</b><span>ans de formation</span></div>
+        <div class="stat rev"><b data-count="2000" data-suffix=" h">2000 h</b><span>d'enseignement</span></div>
+        <div class="stat rev"><b data-count="600" data-suffix=" h">600 h</b><span>de projets tutorés</span></div>
+        <div class="stat rev"><b data-count="180">180</b><span>crédits ECTS</span></div>
+      </div>
+      <div class="form-grid">
+        <div class="panel rev">
+          <h3>Trois parcours à partir de la 2<sup>e</sup> année</h3>
+          <p>J'ai choisi le parcours EME, tourné vers les systèmes de production, de conversion et de gestion de l'énergie.</p>
+          <div class="tracks">
+            <div class="track mine"><b>EME</b><span>Électricité et Maîtrise de l'Énergie</span><em>Mon parcours</em></div>
+            <div class="track"><b>ESE</b><span>Électronique et Systèmes Embarqués</span></div>
+            <div class="track"><b>AII</b><span>Automatisme et Informatique Industrielle</span></div>
+          </div>
+          <button class="fiche-btn" data-lb="fiche" data-i="0">
+            <img src="media/fiche-1.jpg" alt="" width="54" height="76">
+            <span><b>Fiche officielle de la formation</b><span>IUT de Montpellier-Sète · 2 pages · toucher pour l'ouvrir</span></span>
+          </button>
+        </div>
+        <div class="panel rev">
+          <h3>Les compétences visées</h3>
+          <p>Trois compétences communes à tous les parcours, et une quatrième propre au parcours EME.</p>
+          <div class="comp">
+            <div><b>CONCEVOIR</b><span>Concevoir un système et faire les choix technologiques.</span></div>
+            <div><b>VÉRIFIER</b><span>Élaborer une procédure et valider le fonctionnement.</span></div>
+            <div><b>MAINTENIR</b><span>Mettre en place une stratégie de maintenance.</span></div>
+            <div class="eme"><b>INSTALLER · EME</b><span>Installer des systèmes de production, de conversion et de gestion d'énergie.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="mono">03 · Parcours</span><h2>Études et expérience</h2></div>
+      <div class="tl">
+        <div class="tl-item now panel rev">
+          <span class="tag">Depuis septembre 2025</span>
+          <h3>BUT GEII · IUT de Montpellier-Sète</h3>
+          <p>Actuellement en 2<sup>e</sup> année, parcours Électricité et Maîtrise de l'Énergie (EME). Électronique, énergie, automatisme, informatique industrielle et projets en équipe (SAÉ).</p>
+        </div>
+        <div class="tl-item panel rev">
+          <span class="tag">Décembre 2024 · Nîmes</span>
+          <h3>Stage chez Enedis · Service exploitation des réseaux</h3>
+          <ul>
+            <li>Interventions sur le terrain avec les équipes techniques : contrôle d'installations électriques.</li>
+            <li>Suivi d'un responsable : planification et coordination des activités avec des outils informatiques spécialisés.</li>
+            <li>Découverte des procédures de sécurité.</li>
+            <li>Découverte du service dépannage.</li>
+          </ul>
+        </div>
+        <div class="tl-item panel rev">
+          <span class="tag">Lycée de la Salle · Alès</span>
+          <h3>Baccalauréat STI2D, spécialité Énergie et Environnement</h3>
+          <p>Diplôme obtenu avec la mention assez bien.</p>
+        </div>
+        <div class="tl-item panel rev">
+          <span class="tag">Collège Taisson · Alès</span>
+          <h3>Brevet des collèges</h3>
+          <p>Obtenu avec la mention bien.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets" class="bg-band">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="mono">04 · Projets</span><h2>Ce que j'ai conçu et réalisé</h2><p>Chaque carte ouvre la page détaillée du projet.</p></div>
+      <div class="filters rev" role="group" aria-label="Filtrer les projets">
+        <button data-f="all" aria-pressed="true">Tous</button>
+        <button data-f="elec" aria-pressed="false">Électricité</button>
+        <button data-f="electro" aria-pressed="false">Électronique</button>
+        <button data-f="emb" aria-pressed="false">Embarqué</button>
+      </div>
+      <div class="cards">
+        <button class="card big rev" data-cat="electro" data-open="moteur-brushless">
+          <span class="badge">BUT 2 · Carte électronique</span>
+          <div class="card-media"><img src="media/pcb.jpg" alt="Carte électronique verte avec douilles de mesure et connecteurs BNC" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Carte de mesure pour moteur brushless</h3>
+            <p>Une carte électronique pour récupérer et observer les signaux d'un moteur brushless : trois tensions filtrées et trois courants mesurés par capteurs.</p>
+            <div class="chips"><span class="chip">PCB</span><span class="chip">Filtrage</span><span class="chip">Capteurs de courant</span><span class="chip">Oscilloscope</span></div>
+            <span class="go">Photos, vidéo et explications</span>
+          </div>
+        </button>
+        <button class="card rev" data-cat="elec" data-open="cablage-domestique">
+          <span class="badge">SAÉ · Électricité</span>
+          <div class="card-media"><img src="media/cablage.jpg" alt="Platine de câblage : trois lampes allumées, trois boutons-poussoirs et une boîte de dérivation" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Câblage domestique</h3>
+            <p>Câblage d'un circuit d'éclairage commandé par télérupteur, sur platine pédagogique.</p>
+            <div class="chips"><span class="chip">Télérupteur</span><span class="chip">Câblage</span><span class="chip">Éclairage</span></div>
+            <span class="go">Photos et démonstration</span>
+          </div>
+        </button>
+        <button class="card rev" data-cat="elec" data-open="installation-domestique">
+          <span class="badge">Projet tutoré</span>
+          <div class="card-media"><img src="media/tableau.jpg" alt="Tableau électrique d'une habitation avec ses disjoncteurs" loading="lazy" style="object-position:50% 38%"></div>
+          <div class="card-body">
+            <h3>Schéma d'une installation domestique</h3>
+            <p>Schéma multifilaire d'une installation électrique, avec dimensionnement des protections et répartition des circuits.</p>
+            <div class="chips"><span class="chip">Schéma multifilaire</span><span class="chip">Protections</span><span class="chip">Tableau électrique</span></div>
+            <span class="go">Schéma et tableau</span>
+          </div>
+        </button>
+        <button class="card rev" data-cat="electro emb" data-open="shield-can">
+          <span class="badge live">En cours · SAÉ S3</span>
+          <div class="card-media"><div class="sketch" aria-hidden="true"><span>NUCLEO-F303RE</span><i>⇄</i><span>Bus CAN</span><i>→</i><span>Moteur DC</span></div></div>
+          <div class="card-body">
+            <h3>Shield de commande moteur par bus CAN</h3>
+            <p>Prototype de carte de commande d'un moteur à courant continu, pilotée par bus CAN, au format shield pour carte NUCLEO.</p>
+            <div class="chips"><span class="chip">STM32</span><span class="chip">Bus CAN</span><span class="chip">Procédure de test</span></div>
+            <span class="go">Voir le projet</span>
+          </div>
+        </button>
+        <button class="card rev" data-cat="electro emb" data-open="thermometre">
+          <span class="badge">SAÉ S2</span>
+          <div class="card-media"><div class="sketch" aria-hidden="true"><span>LM335Z</span><i>→</i><span>MCP6294</span><i>→</i><span>STM32</span><i>→</i><span>LCD</span></div></div>
+          <div class="card-body">
+            <h3>Thermomètre numérique</h3>
+            <p>De la sonde à l'afficheur : capteur de température, conditionnement du signal, microcontrôleur STM32 et écran LCD.</p>
+            <div class="chips"><span class="chip">STM32</span><span class="chip">Ampli op</span><span class="chip">LCD</span></div>
+            <span class="go">Voir le projet</span>
+          </div>
+        </button>
+        <button class="card rev" data-cat="emb" data-open="bateau">
+          <span class="badge live">En cours</span>
+          <div class="card-media"><div class="sketch" aria-hidden="true"><span>FP1</span><span>FP2</span><span>FP3</span><span>FP4</span><span>FP5</span></div></div>
+          <div class="card-body">
+            <h3>Bateau télécommandé</h3>
+            <p>Étude d'un bateau radiocommandé, découpé en cinq fonctions principales, de l'alimentation à la coque.</p>
+            <div class="chips"><span class="chip">Analyse fonctionnelle</span><span class="chip">STM32</span><span class="chip">PWM</span></div>
+            <span class="go">Voir le projet</span>
+          </div>
+        </button>
+        <div class="panel rev" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+          <span class="mono">Aussi au programme</span>
+          <h3 style="font-size:1.3rem">Travaux pratiques et études</h3>
+          <div class="chips">
+            <span class="chip">Grafcet d'un malaxeur industriel · Modicon M340</span>
+            <span class="chip">Alimentation Flyback simulée sous PSIM</span>
+            <span class="chip">Compteur/décompteur en VHDL · Quartus</span>
+            <span class="chip">Amplificateur d'instrumentation</span>
+            <span class="chip">Bilan carbone et analyse de cycle de vie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences" class="bg-dots">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="mono">05 · Compétences</span><h2>Ce que je sais faire</h2></div>
+      <div class="skills">
+        <div class="panel rev" style="--c:var(--u)">
+          <h3>Électricité et électronique</h3>
+          <ul>
+            <li>Conception, programmation et maintenance d'installations électriques et électroniques</li>
+            <li>Conception et câblage de cartes électroniques</li>
+            <li>Électronique de puissance : transformateurs, machines, redresseurs, hacheurs</li>
+            <li>Bases de la sécurité électrique</li>
+          </ul>
+        </div>
+        <div class="panel rev" style="--c:var(--v)">
+          <h3>Informatique industrielle</h3>
+          <ul>
+            <li>Systèmes embarqués sur microcontrôleur STM32</li>
+            <li>Programmation en C++</li>
+            <li>Programmation d'automates (Grafcet)</li>
+            <li>Systèmes de traitement et de transmission de l'information</li>
+          </ul>
+        </div>
+        <div class="panel rev" style="--c:var(--w)">
+          <h3>Outils et méthode</h3>
+          <ul>
+            <li>PSIM (simulation), QElectroTech (schémas)</li>
+            <li>Word, Excel, PowerPoint</li>
+            <li>Planification et suivi de projet</li>
+            <li>Communication interne et externe, anglais</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="panel contact rev">
+        <div>
+          <span class="mono">06 · Contact</span>
+          <h2 style="margin-top:10px">Une alternance à proposer ?</h2>
+          <p>Je cherche une alternance dans le domaine de l'électricité et de l'énergie, autour d'Alès et de Montpellier. Écrivez-moi, je réponds rapidement.</p>
+        </div>
+        <div class="mail">
+          <code id="mailTxt">erwan.albert@etu.umontpellier.fr</code>
+          <div class="row">
+            <button class="btn primary" id="copyMail">Copier l'adresse</button>
+            <a class="btn" href="mailto:erwan.albert@etu.umontpellier.fr">Écrire un mail</a>
+          </div>
+        </div>
+      </div>
+      <div class="panel social rev" id="social" hidden>
+        <div class="qr" id="qr" role="img" aria-label="QR code vers le profil LinkedIn"></div>
+        <div>
+          <h3>Retrouvez-moi sur LinkedIn</h3>
+          <p>Scannez le QR code ou ouvrez le lien pour voir mon profil.</p>
+          <a class="btn" id="liLink" href="#" target="_blank" rel="noopener">Ouvrir mon profil LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= PROJET : BRUSHLESS ======================= -->
+<main class="view" id="v-moteur-brushless" data-tone style="--tone:rgba(47,200,140,.20);--tone2:rgba(47,125,246,.28)">
+  <div class="wrap">
+    <button class="back" data-home>← Tous les projets</button>
+    <div class="p-hero">
+      <span class="tag">BUT GEII · 2<sup>e</sup> année</span>
+      <h1>Carte de mesure pour moteur brushless</h1>
+      <p class="lede">Comprendre comment un moteur brushless est alimenté, en rendant ses signaux visibles : une carte électronique qui récupère les trois tensions du moteur, les filtre, et mesure les trois courants.</p>
+      <div class="meta">
+        <div><b>Objectif</b><span>Étudier les signaux du moteur et de sa commande</span></div>
+        <div><b>Réalisation</b><span>Une carte électronique (PCB) de mesure</span></div>
+        <div><b>Signaux</b><span>3 tensions filtrées, 3 courants</span></div>
+        <div><b>Étapes</b><span>Breadboard, puis PCB</span></div>
+      </div>
+    </div>
+
+    <div class="p-sec">
+      <h2>Le projet en une image</h2>
+      <div class="split media-left">
+        <button class="frame" data-lb="bl" data-i="0" style="aspect-ratio:4/5">
+          <img src="media/pcb.jpg" alt="La carte de mesure : douilles vertes, blanches et jaunes pour les phases U, V et W, connecteurs BNC pour les courants">
+          <span class="zoom">Agrandir</span>
+          <span class="cap">La carte réalisée, avec ses points de mesure</span>
+        </button>
+        <div class="panel prose">
+          <p>Un moteur brushless n'a pas de balais : c'est un <strong>variateur électronique</strong> qui alimente tour à tour ses trois phases, appelées <strong>U, V et W</strong>. Pour comprendre ce qui se passe réellement, il faut pouvoir observer ces signaux à l'oscilloscope.</p>
+          <p>Le problème : ces signaux ne sont pas directement accessibles, et les tensions découpées par le variateur sont difficiles à lire telles quelles.</p>
+          <p>La solution : une <strong>carte électronique placée entre le variateur et le moteur</strong>. Elle laisse passer la puissance et offre, sur des douilles et des connecteurs BNC, tous les signaux utiles à l'étude.</p>
+          <p>Sur la carte, chaque phase a sa couleur : <strong style="color:var(--u)">vert pour U</strong>, <strong style="color:var(--v)">blanc pour V</strong>, <strong style="color:var(--w)">jaune pour W</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-sec">
+      <h2>Le chemin des signaux</h2>
+      <div class="chain">
+        <div class="node"><b>Variateur</b><span>Alimente les trois phases du moteur</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node key"><b>Carte de mesure</b><span>Filtre les tensions, mesure les courants</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>Moteur brushless</b><span>Trois phases et capteurs à effet Hall</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>Oscilloscope</b><span>Observation et analyse des signaux</span></div>
+      </div>
+    </div>
+
+    <div class="p-sec">
+      <h2>Ce que la carte permet de mesurer</h2>
+      <div class="sig">
+        <div class="panel">
+          <div class="dots"><i style="background:var(--u)"></i><i style="background:var(--v)"></i><i style="background:var(--w)"></i></div>
+          <h3>Trois tensions filtrées</h3>
+          <p>Les tensions des phases U, V et W sont disponibles brutes, et aussi après un filtre (sorties Uf, Vf, Wf) qui les rend lisibles à l'oscilloscope.</p>
+        </div>
+        <div class="panel">
+          <div class="dots"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i></div>
+          <h3>Trois courants</h3>
+          <p>Un capteur de courant par phase donne une image des courants Iu, Iv et Iw, à relever sur des connecteurs BNC.</p>
+        </div>
+        <div class="panel">
+          <div class="dots"><i style="background:var(--accent-2)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--accent-2)"></i></div>
+          <h3>Signaux de commande</h3>
+          <p>Les capteurs à effet Hall du moteur (Ha, Hb, Hc) et les commandes du variateur : sens de rotation, validation, réglage de vitesse.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-sec">
+      <h2>Pourquoi filtrer ?</h2>
+      <div class="panel scope">
+        <div class="scope-top">
+          <span class="mono">Tension d'une phase</span>
+          <div class="seg" role="group" aria-label="Signal affiché">
+            <button id="sRaw" aria-pressed="true">Brute</button>
+            <button id="sFil" aria-pressed="false">Filtrée</button>
+          </div>
+        </div>
+        <canvas id="scope" aria-label="Animation : tension d'une phase, brute puis filtrée"></canvas>
+        <div class="scope-note">Illustration du principe, pas un relevé réel. Le variateur découpe la tension à haute fréquence ; le filtre enlève ce découpage et laisse apparaître la forme utile du signal.</div>
+      </div>
+    </div>
+
+    <div class="p-sec">
+      <h2>Les étapes de réalisation</h2>
+      <div class="steps">
+        <div class="step">
+          <button class="frame" data-lb="bl" data-i="1"><img src="media/alim.jpg" alt="Breadboard avec une diode, une résistance et une LED verte allumée" loading="lazy"><span class="zoom">Agrandir</span></button>
+          <div class="txt panel">
+            <h3>L'alimentation, avec sa protection</h3>
+            <p>Premier montage sur breadboard : l'étage d'alimentation. Il y a peu de composants, mais chacun a son rôle. Une <strong style="color:var(--text)">diode de protection</strong> met le circuit à l'abri d'une erreur de branchement, et une LED avec sa résistance indique que la tension est bien présente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <button class="frame" data-lb="bl" data-i="2"><img src="media/systeme.jpg" alt="Vue de dessus : variateur noir, moteur brushless et breadboard reliés par des fils" loading="lazy"><span class="zoom">Agrandir</span></button>
+          <div class="txt panel">
+            <h3>Le système complet sur breadboard</h3>
+            <p>Avant de dessiner la carte, tout le système est câblé et testé : le variateur (boîtier noir à ailettes), le moteur brushless et la breadboard qui regroupe l'alimentation et les signaux de commande.</p>
+            <p>Cette étape valide le câblage et le fonctionnement avant de passer au circuit imprimé.</p>
+          </div>
+        </div>
+        <div class="step">
+          <button class="frame" data-lb="bl" data-i="3"><img src="media/breadboard.jpg" alt="Gros plan sur la breadboard : potentiomètre, LED, diode et fils de couleur" loading="lazy"><span class="zoom">Agrandir</span></button>
+          <div class="txt panel">
+            <h3>Les commandes du variateur</h3>
+            <p>Gros plan sur la breadboard : la nappe de fils de couleur vient du variateur. On y retrouve la diode de protection, la LED témoin et un potentiomètre pour régler la consigne de vitesse.</p>
+          </div>
+        </div>
+        <div class="step">
+          <button class="frame" data-lb="bl" data-i="0"><img src="media/pcb.jpg" alt="La carte électronique terminée" loading="lazy"><span class="zoom">Agrandir</span></button>
+          <div class="txt panel">
+            <h3>La carte électronique</h3>
+            <p>Le montage validé devient un circuit imprimé. On y retrouve tout ce qui était sur la breadboard, en plus propre et plus fiable : l'entrée +24 V avec sa diode de protection, les LED témoins +5 V et +24 V, les interrupteurs de commande (sens de rotation, validation), les borniers du moteur et des capteurs Hall.</p>
+            <p>Et surtout les points de mesure : douilles pour les tensions, BNC pour les courants.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-sec">
+      <h2>Le banc de test en vidéo</h2>
+      <div class="video-wrap">
+        <div class="video" id="vid">
+          <video src="media/banc.mp4" poster="media/banc-poster.jpg" preload="none" playsinline loop muted controls></video>
+          <button class="play" aria-label="Lire la vidéo"><span></span></button>
+        </div>
+        <div class="panel">
+          <span class="mono">12 secondes · sans le son</span>
+          <h3 style="font-size:1.35rem;margin-top:8px">Un tour du poste de travail</h3>
+          <ul class="shots">
+            <li><b>0:00</b><span>La carte de mesure et le moteur brushless.</span></li>
+            <li><b>0:05</b><span>La breadboard et les fils de commande du variateur.</span></li>
+            <li><b>0:08</b><span>L'alimentation de laboratoire qui fournit la tension continue.</span></li>
+            <li><b>0:09</b><span>Vue d'ensemble : moteur, variateur, carte et sondes d'oscilloscope.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="next">
+      <button class="btn" data-home>← Tous les projets</button>
+      <button class="btn primary" data-open="cablage-domestique">Projet suivant : câblage domestique →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= PROJET : CABLAGE ======================= -->
+<main class="view" id="v-cablage-domestique" data-tone style="--tone:rgba(255,208,83,.22);--tone2:rgba(47,125,246,.26)">
+  <div class="wrap">
+    <button class="back" data-home>← Tous les projets</button>
+    <div class="p-hero">
+      <span class="tag" style="color:var(--w);border-color:rgba(255,208,83,.5)">SAÉ · BUT GEII</span>
+      <h1>Câblage domestique</h1>
+      <p class="lede">Réaliser le câblage d'un circuit d'éclairage commandé par télérupteur, sur une platine pédagogique, comme dans une vraie installation.</p>
+      <div class="meta">
+        <div><b>Cadre</b><span>SAÉ du BUT GEII</span></div>
+        <div><b>Montage</b><span>Éclairage par télérupteur</span></div>
+        <div><b>Support</b><span>Platine pédagogique</span></div>
+        <div><b>Résultat</b><span>3 lampes, 3 boutons-poussoirs</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Le montage réalisé</h2>
+      <div class="split media-left">
+        <button class="frame" data-lb="cab" data-i="0" style="aspect-ratio:3/4">
+          <img src="media/cablage.jpg" alt="La platine câblée : trois lampes allumées, trois boutons-poussoirs, une boîte de dérivation transparente">
+          <span class="zoom">Agrandir</span>
+          <span class="cap">Mise sous tension : les trois lampes s'allument</span>
+        </button>
+        <div class="panel prose">
+          <p>Dans un couloir ou une grande pièce, on veut allumer la lumière depuis plusieurs endroits. La solution utilisée par les électriciens : le <strong>télérupteur</strong>.</p>
+          <p>C'est un relais qui change d'état à chaque impulsion. Un appui sur n'importe quel bouton-poussoir allume les lampes, l'appui suivant les éteint. On peut ajouter autant de boutons que l'on veut : ils sont simplement câblés en parallèle.</p>
+          <p>Sur la platine, j'ai câblé <strong>trois boutons-poussoirs</strong> et <strong>trois lampes</strong>. Les raccordements sont regroupés dans la <strong>boîte de dérivation</strong> transparente, avec des bornes de connexion rapide.</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Essayez le principe</h2>
+      <div class="panel demo lit" id="demo">
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="relay" id="relay">Télérupteur <em></em> <span id="relayState" aria-live="polite">Lampes allumées</span></div>
+        <div class="pushes">
+          <button class="push" aria-label="Bouton-poussoir 1"></button>
+          <button class="push" aria-label="Bouton-poussoir 2"></button>
+          <button class="push" aria-label="Bouton-poussoir 3"></button>
+        </div>
+        <p>Appuyez sur n'importe quel bouton : chaque impulsion fait basculer le télérupteur, quel que soit le bouton utilisé.</p>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Ce que ce projet m'a appris</h2>
+      <div class="sig">
+        <div class="panel"><span class="mono">01</span><h3>Lire et suivre un schéma</h3><p>Passer du schéma électrique au câblage réel, conducteur par conducteur.</p></div>
+        <div class="panel"><span class="mono">02</span><h3>Câbler proprement</h3><p>Respecter les couleurs des conducteurs (neutre en bleu, terre en vert et jaune) et soigner chaque raccordement.</p></div>
+        <div class="panel"><span class="mono">03</span><h3>Tester en sécurité</h3><p>Vérifier le montage avant la mise sous tension, puis valider le fonctionnement.</p></div>
+      </div>
+    </div>
+    <div class="next">
+      <button class="btn" data-home>← Tous les projets</button>
+      <button class="btn primary" data-open="installation-domestique">Projet suivant : installation domestique →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= PROJET : INSTALLATION DOMESTIQUE ======================= -->
+<main class="view" id="v-installation-domestique" data-tone style="--tone:rgba(255,90,90,.18);--tone2:rgba(70,120,255,.30)">
+  <div class="wrap">
+    <button class="back" data-home>← Tous les projets</button>
+    <div class="p-hero">
+      <span class="tag">Projet tutoré · BUT GEII</span>
+      <h1>Schéma d'une installation électrique domestique</h1>
+      <p class="lede">Concevoir le schéma multifilaire d'une installation électrique d'habitation : dimensionner les protections et répartir les circuits, à partir d'un tableau électrique réel.</p>
+      <div class="meta">
+        <div><b>Cadre</b><span>Projet tutoré</span></div>
+        <div><b>Livrable</b><span>Schéma multifilaire</span></div>
+        <div><b>Protections</b><span>Disjoncteurs, différentiel, parafoudre</span></div>
+        <div><b>Circuits</b><span>10 départs</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Du tableau au schéma</h2>
+      <div class="split">
+        <button class="frame" data-lb="inst" data-i="1" style="aspect-ratio:4/5">
+          <img src="media/tableau.jpg" alt="Tableau électrique : parafoudre, coupure générale et rangée de disjoncteurs étiquetés">
+          <span class="zoom">Agrandir</span>
+          <span class="cap">L'installation correspondante</span>
+        </button>
+        <div style="display:grid;gap:20px;align-content:start">
+          <button class="frame paper" data-lb="inst" data-i="0" style="aspect-ratio:1179/810">
+            <img src="media/schema.jpg" alt="Schéma multifilaire de l'installation : protections en tête, puis dix départs vers les prises, l'éclairage et les appareils">
+            <span class="zoom">Agrandir</span>
+          </button>
+          <div class="panel prose">
+            <p>Un <strong>schéma multifilaire</strong> représente chaque conducteur de l'installation : la phase en rouge, le neutre en bleu, la terre en vert.</p>
+            <p>Il montre comment l'énergie arrive, par quelles protections elle passe, et comment elle est répartie vers les prises, l'éclairage et les appareils de la maison.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Les protections en tête d'installation</h2>
+      <div class="heads">
+        <div class="panel"><span class="mono">DJ0 · 60 A · 500 mA type S</span><h3>Disjoncteur de branchement</h3><p>Le point d'arrivée de l'installation. Il est sélectif : il laisse d'abord agir les protections situées en aval.</p></div>
+        <div class="panel"><span class="mono">Parafoudre</span><h3>Protection contre la foudre</h3><p>Il dévie vers la terre les surtensions qui pourraient détruire les appareils.</p></div>
+        <div class="panel"><span class="mono">Q1 · 63 A · 30 mA type AC</span><h3>Interrupteur différentiel</h3><p>Il protège les personnes : il coupe dès qu'il détecte une fuite de courant de 30 mA.</p></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>La répartition des circuits</h2>
+      <div class="panel board">
+        <div class="board-title"><span>Tableau de répartition</span><span>Touchez un disjoncteur pour le couper</span></div>
+        <div class="breakers" id="breakers"></div>
+      </div>
+      <div class="panel prose" style="margin-top:20px">
+        <p>Chaque circuit a son propre disjoncteur, qui le protège contre les surcharges et les courts-circuits. Son calibre dépend de ce qu'il alimente : <strong>10 A pour l'éclairage</strong>, <strong>16 A pour les prises</strong>, <strong>32 A pour les gros appareils</strong>.</p>
+        <p>Séparer les circuits permet aussi de garder le reste de la maison alimenté quand un seul disjoncteur déclenche.</p>
+      </div>
+    </div>
+    <div class="next">
+      <button class="btn" data-home>← Tous les projets</button>
+      <button class="btn primary" data-open="shield-can">Projet suivant : shield CAN →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= PROJET : SHIELD CAN ======================= -->
+<main class="view" id="v-shield-can" data-tone style="--tone:rgba(88,166,255,.32);--tone2:rgba(110,80,255,.22)">
+  <div class="wrap">
+    <button class="back" data-home>← Tous les projets</button>
+    <div class="p-hero">
+      <span class="tag" style="color:var(--w);border-color:rgba(255,208,83,.5)">En cours · SAÉ S3</span>
+      <h1>Shield de commande moteur par bus CAN</h1>
+      <p class="lede">Concevoir, fabriquer et tester le prototype d'une carte qui commande un moteur à courant continu à partir d'ordres reçus sur un bus CAN.</p>
+      <div class="meta">
+        <div><b>Cadre</b><span>SAÉ du semestre 3</span></div>
+        <div><b>Carte</b><span>Shield pour NUCLEO-F303RE</span></div>
+        <div><b>Communication</b><span>Bus CAN</span></div>
+        <div><b>Phases</b><span>Conception, fabrication, test</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Le principe</h2>
+      <div class="chain">
+        <div class="node"><b>Bus CAN</b><span>Transporte les ordres de commande</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>NUCLEO-F303RE</b><span>Le microcontrôleur STM32 reçoit et traite les ordres</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node key"><b>Shield moteur</b><span>La carte à concevoir : elle s'enfiche sur la NUCLEO</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>Moteur DC</b><span>Moteur à courant continu</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Mon travail</h2>
+      <div class="split">
+        <div class="panel prose">
+          <p>Le bus CAN est le réseau de communication utilisé dans l'automobile et l'industrie : robuste, il relie plusieurs cartes avec seulement deux fils.</p>
+          <p>Un <strong>shield</strong> est une carte qui s'enfiche directement sur la carte microcontrôleur. Celui-ci ajoute à la NUCLEO l'électronique nécessaire pour piloter un moteur à courant continu.</p>
+        </div>
+        <div class="panel prose">
+          <p>Le projet suit les trois phases d'un vrai développement : <strong>conception</strong> de la carte, <strong>fabrication</strong> du prototype, puis <strong>test</strong>.</p>
+          <p>Pour la phase de test, je rédige puis j'applique la <strong>procédure de test</strong> de ma carte : la liste des vérifications à faire, dans l'ordre, pour prouver qu'elle fonctionne.</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-sec"><div class="panel todo"><b>Projet en cours.</b> Photos de la carte, schéma et résultats de test à venir.</div></div>
+    <div class="next">
+      <button class="btn" data-home>← Tous les projets</button>
+      <button class="btn primary" data-open="thermometre">Projet suivant : thermomètre →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= PROJET : THERMOMETRE ======================= -->
+<main class="view" id="v-thermometre" data-tone style="--tone:rgba(255,120,80,.20);--tone2:rgba(47,125,246,.26)">
+  <div class="wrap">
+    <button class="back" data-home>← Tous les projets</button>
+    <div class="p-hero">
+      <span class="tag">SAÉ S2 · En binôme</span>
+      <h1>Thermomètre numérique</h1>
+      <p class="lede">Mesurer une température et l'afficher : une chaîne de mesure complète, du capteur analogique jusqu'à l'écran, autour d'un microcontrôleur STM32.</p>
+      <div class="meta">
+        <div><b>Cadre</b><span>SAÉ du semestre 2</span></div>
+        <div><b>Capteur</b><span>LM335Z</span></div>
+        <div><b>Microcontrôleur</b><span>STM32F303K8</span></div>
+        <div><b>Affichage</b><span>LCD GDM1602A</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>La chaîne de mesure</h2>
+      <div class="chain">
+        <div class="node"><b>LM335Z</b><span>Le capteur fournit une tension proportionnelle à la température</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>MCP6294</b><span>L'amplificateur opérationnel adapte ce signal</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node key"><b>STM32F303K8</b><span>Le microcontrôleur convertit la tension et calcule la température</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>LCD GDM1602A</b><span>L'écran affiche le résultat</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Ce que j'ai produit</h2>
+      <div class="split">
+        <div class="panel prose">
+          <p><strong>Côté technique :</strong> le matériel (capteur, conditionnement du signal, afficheur) et le programme du microcontrôleur, avec ses organigrammes.</p>
+          <p>Ce projet réunit l'électronique analogique et la programmation embarquée dans un même système.</p>
+        </div>
+        <div class="panel prose">
+          <p><strong>Côté communication :</strong> des schémas annotés, un rapport technique et une soutenance orale avec diaporama.</p>
+          <p>Savoir expliquer son travail fait partie du projet autant que le faire fonctionner.</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-sec"><div class="panel todo"><b>À compléter.</b> Photos du montage et schémas à ajouter.</div></div>
+    <div class="next">
+      <button class="btn" data-home>← Tous les projets</button>
+      <button class="btn primary" data-open="bateau">Projet suivant : bateau →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= PROJET : BATEAU ======================= -->
+<main class="view" id="v-bateau" data-tone style="--tone:rgba(40,190,220,.28);--tone2:rgba(30,90,220,.3)">
+  <div class="wrap">
+    <button class="back" data-home>← Tous les projets</button>
+    <div class="p-hero">
+      <span class="tag" style="color:var(--w);border-color:rgba(255,208,83,.5)">En cours</span>
+      <h1>Bateau télécommandé</h1>
+      <p class="lede">Étudier un bateau radiocommandé comme un système complet, en le découpant en fonctions principales avant de choisir les composants.</p>
+      <div class="meta">
+        <div><b>Méthode</b><span>Analyse fonctionnelle</span></div>
+        <div><b>Découpage</b><span>5 fonctions principales</span></div>
+        <div><b>Traitement</b><span>Carte STM32 Nucleo</span></div>
+        <div><b>Outil</b><span>Schémas sur draw.io</span></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Les cinq fonctions principales</h2>
+      <div class="sig" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <div class="panel"><span class="mono">FP1</span><h3>Alimenter et gérer</h3><p>Fournir l'énergie à tout le bateau à partir de la batterie.</p></div>
+        <div class="panel" style="border-color:var(--accent)"><span class="mono">FP2</span><h3>Traiter et communiquer</h3><p>Le cerveau du bateau, sur carte STM32.</p></div>
+        <div class="panel"><span class="mono">FP3</span><h3>Propulser</h3><p>Faire avancer le bateau avec le moteur et son variateur (ESC).</p></div>
+        <div class="panel"><span class="mono">FP4</span><h3>Diriger</h3><p>Orienter le bateau grâce à un servomoteur.</p></div>
+        <div class="panel"><span class="mono">FP5</span><h3>Flotter et isoler</h3><p>La coque : elle porte l'ensemble et protège l'électronique de l'eau.</p></div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>Zoom sur FP2 : le traitement</h2>
+      <div class="chain">
+        <div class="node"><b>Signal radio</b><span>Les ordres de la télécommande</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node key"><b>Carte STM32</b><span>Décode le signal radio et surveille la tension de la batterie</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><b>Signaux PWM</b><span>Un pour le variateur du moteur, un pour le servomoteur</span></div>
+      </div>
+    </div>
+    <div class="p-sec"><div class="panel todo"><b>Projet en cours.</b> Schémas fonctionnels et photos à venir.</div></div>
+    <div class="next">
+      <button class="btn" data-home>← Tous les projets</button>
+      <button class="btn primary" data-open="moteur-brushless">Revoir : moteur brushless →</button>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">Erwan Albert · Portfolio BUT GEII · IUT de Montpellier-Sète</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX">Fermer ✕</button>
+  <button class="pv" id="lbP">← Préc.</button>
+  <span class="cp" id="lbC"></span>
+  <button class="nx" id="lbN">Suiv. →</button>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PROJECTS=['moteur-brushless','cablage-domestique','installation-domestique','shield-can','thermometre','bateau'];
+  var LINKEDIN='';
+
+  /* ---------- routing: one plain #name per project page ---------- */
+  var pendingSection=null;
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    var id=PROJECTS.indexOf(h)>-1?'v-'+h:'v-home';
+    $$('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});
+    $('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+    var v=$('#vid video'); if(v&&id!=='v-moteur-brushless'){v.pause()}
+    if(id==='v-home'&&pendingSection){var t=document.getElementById(pendingSection);pendingSection=null;if(t){setTimeout(function(){t.scrollIntoView({behavior:reduce?'auto':'smooth'})},60);}}
+    else window.scrollTo(0,0);
+    setTimeout(armReveal,80);
+  }
+  function goHome(section){
+    pendingSection=section||'projets';
+    if(location.hash&&location.hash!=='#accueil'){location.hash='accueil'}else show();
+  }
+  window.addEventListener('hashchange',show);
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-open],[data-home],[data-go],[data-lb]'); if(!el)return;
+    if(el.dataset.open){location.hash=el.dataset.open}
+    else if(el.hasAttribute('data-home')){goHome(el.classList.contains('brand')?'v-home':'projets')}
+    else if(el.dataset.go){
+      if($('#v-home').classList.contains('on')){$('#links').classList.remove('open');document.getElementById(el.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth'})}
+      else goHome(el.dataset.go);
+    }
+    else if(el.dataset.lb){openLb(el.dataset.lb,+el.dataset.i||0)}
+  });
+  $('#menuBtn').addEventListener('click',function(){var o=$('#links').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+
+  /* ---------- reveal on scroll (visible by default; only below-fold items wait) ---------- */
+  var io=('IntersectionObserver' in window)&&!reduce?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);count(e.target);(function(t){setTimeout(function(){t.style.transitionDelay=''},1000)})(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px'}):null;
+  function armReveal(){
+    if(!io)return;
+    $$('.view.on .rev, .view.on .p-sec, .view.on .step').forEach(function(el){
+      if(el.dataset.seen)return; el.dataset.seen=1; el.classList.add('rev');
+      var k=Array.prototype.indexOf.call(el.parentNode.children,el)%4;
+      if(el.getBoundingClientRect().top>window.innerHeight*0.92){el.classList.add('pre');el.style.transitionDelay=(k*80)+'ms';io.observe(el)}
+    });
+  }
+  /* count-up for the formation numbers */
+  function count(el){
+    var b=el.querySelector&&el.querySelector('[data-count]'); if(!b||b.dataset.done)return; b.dataset.done=1;
+    var end=+b.dataset.count,suf=b.dataset.suffix||'',t0=performance.now(),d=1100;
+    (function f(t){var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);b.textContent=Math.round(end*k)+suf;if(k<1)requestAnimationFrame(f)})(t0);
+  }
+
+  /* ---------- lightbox ---------- */
+  var SETS={
+    bl:[['media/pcb.jpg','La carte de mesure terminée'],['media/alim.jpg','Breadboard : alimentation et diode de protection'],['media/systeme.jpg','Le système complet : variateur, moteur, breadboard'],['media/breadboard.jpg','Gros plan sur la breadboard']],
+    cab:[['media/cablage.jpg','Câblage domestique : la platine sous tension']],
+    inst:[['media/schema.jpg','Schéma multifilaire de l\u2019installation'],['media/tableau.jpg','Le tableau électrique correspondant']],
+    fiche:[['media/fiche-1.jpg','Fiche BUT GEII · page 1'],['media/fiche-2.jpg','Fiche BUT GEII · page 2']]
+  }, cur=null, ci=0, lb=$('#lb');
+  function draw(){var it=SETS[cur][ci];$('#lbImg').src=it[0];$('#lbImg').alt=it[1];$('#lbC').textContent=it[1]+' · '+(ci+1)+'/'+SETS[cur].length}
+  function openLb(s,i){cur=s;ci=i;draw();lb.classList.add('on');$('#lbX').focus()}
+  function closeLb(){lb.classList.remove('on')}
+  function step(d){var n=SETS[cur].length;ci=(ci+d+n)%n;draw()}
+  $('#lbX').onclick=closeLb;$('#lbP').onclick=function(){step(-1)};$('#lbN').onclick=function(){step(1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+  /* ---------- video ---------- */
+  var vw=$('#vid'),vd=$('video',vw);
+  vd.controls=false;
+  $('.play',vw).addEventListener('click',function(){vd.controls=true;var p=vd.play();if(p&&p.catch)p.catch(function(){})});
+  vd.addEventListener('play',function(){vw.classList.add('playing')});
+
+  /* ---------- copy mail ---------- */
+  $('#copyMail').addEventListener('click',function(){
+    var b=this,txt=$('#mailTxt').textContent;
+    function ok(){b.textContent='Adresse copiée ✓';setTimeout(function(){b.textContent="Copier l'adresse"},1800)}
+    try{navigator.clipboard.writeText(txt).then(ok,function(){b.textContent='Sélectionnez l’adresse ci-dessus'})}catch(err){b.textContent='Sélectionnez l’adresse ci-dessus'}
+  });
+
+  /* ---------- hero: three-phase waves U / V / W ---------- */
+  function fit(c){var r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x:x,w:r.width,h:r.height}}
+  var wc=$('#waves'),W=fit(wc),cols=['#4fdc8c','#f3f6ff','#ffd053'];
+  function waves(t){
+    var x=W.x,w=W.w,h=W.h;x.clearRect(0,0,w,h);
+    for(var p=0;p<3;p++){
+      x.beginPath();
+      for(var i=0;i<=w;i+=4){var y=h*0.52+Math.sin(i/w*Math.PI*3.2+t/1400-p*2*Math.PI/3)*h*0.26;i?x.lineTo(i,y):x.moveTo(i,y)}
+      x.strokeStyle=cols[p];x.globalAlpha=.55;x.lineWidth=1.6;x.shadowColor=cols[p];x.shadowBlur=14;x.stroke();
+    }
+    x.globalAlpha=1;x.shadowBlur=0;
+  }
+  /* ---------- scope: raw (chopped) vs filtered phase voltage ---------- */
+  var sc=$('#scope'),S=fit(sc),mode=0,mix=0;
+  function trap(a){a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);var d=a/(Math.PI/3);
+    if(d<1)return d; if(d<3)return 1; if(d<4)return 4-d; return 0}
+  function scope(t){
+    var x=S.x,w=S.w,h=S.h;mix+=((mode?1:0)-mix)*0.08;
+    x.clearRect(0,0,w,h);
+    x.strokeStyle='rgba(132,168,255,.13)';x.lineWidth=1;x.beginPath();
+    for(var gx=0;gx<=w;gx+=w/10){x.moveTo(gx,0);x.lineTo(gx,h)}
+    for(var gy=0;gy<=h;gy+=h/6){x.moveTo(0,gy);x.lineTo(w,gy)}x.stroke();
+    var top=h*0.18,bot=h*0.82,ph=t/900;
+    x.beginPath();
+    for(var i=0;i<=w;i+=1){
+      var a=i/w*Math.PI*4+ph,env=trap(a);
+      var chop=((i/w*90+ph*3)%1)<(0.25+0.6*env)?1:0;
+      var raw=env>0.02?chop:0, v=raw*(1-mix)+env*mix;
+      var y=bot-(bot-top)*v; i?x.lineTo(i,y):x.moveTo(i,y);
+    }
+    x.strokeStyle='#4fdc8c';x.lineWidth=1.8;x.shadowColor='#4fdc8c';x.shadowBlur=10;x.stroke();x.shadowBlur=0;
+  }
+  function setMode(m){mode=m;$('#sRaw').setAttribute('aria-pressed',!m);$('#sFil').setAttribute('aria-pressed',!!m)}
+  $('#sRaw').onclick=function(){setMode(0)};$('#sFil').onclick=function(){setMode(1)};
+  function loop(t){
+    if($('#v-home').classList.contains('on'))waves(t);
+    else if($('#v-moteur-brushless').classList.contains('on')){if(!S.w){S=fit(sc)}scope(t)}
+    if(!reduce)requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize',function(){W=fit(wc);S=fit(sc);if(reduce){waves(0);mix=mode;scope(0)}});
+
+  /* ---------- v2 ---------- */
+  var pb=$('#progress');
+  function prog(){var m=document.documentElement.scrollHeight-window.innerHeight;pb.style.transform='scaleX('+(m>0?Math.min(1,window.scrollY/m):0)+')'}
+  window.addEventListener('scroll',prog,{passive:true});window.addEventListener('hashchange',function(){setTimeout(prog,100)});
+  document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+  /* marquee */
+  var mq=['STM32','Électronique de puissance','Schémas électriques','Câblage','Automates','PSIM','QElectroTech','C++','Mesure à l’oscilloscope','Cartes électroniques'],mh='';
+  for(var r2=0;r2<2;r2++)mq.forEach(function(t){mh+='<span>'+t+'</span>'});
+  $('#marquee').innerHTML=mh;
+  /* rotating verb */
+  var verbs=['conçois','câble','programme','mesure'],vi=0,rot=$('#rot');
+  if(!reduce)setInterval(function(){vi=(vi+1)%verbs.length;rot.textContent=verbs[vi];rot.classList.remove('swap');void rot.offsetWidth;rot.classList.add('swap')},2200);
+  /* project filter */
+  $$('.filters button').forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;$$('.filters button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+    $$('.cards .card').forEach(function(c){var ok=f==='all'||(c.dataset.cat||'').split(' ').indexOf(f)>-1;
+      c.classList.toggle('hide',!ok);c.classList.remove('pre','pop');if(ok){void c.offsetWidth;c.classList.add('pop')}});
+  })});
+  /* télérupteur */
+  var demo=$('#demo'),relay=$('#relay');
+  $$('.push',demo).forEach(function(b){b.addEventListener('click',function(){
+    var on=demo.classList.toggle('lit');$('#relayState').textContent=on?'Lampes allumées':'Lampes éteintes';
+    relay.classList.remove('tick');void relay.offsetWidth;relay.classList.add('tick')})});
+  /* tableau */
+  var BRK=[['DJ1','32 A','Lave-linge, lave-vaisselle, four'],['DJ2','16 A','3 prises'],['DJ3','16 A','5 prises'],['DJ4','16 A','2 prises'],['DJ5','16 A','Éclairage et prises'],['DJ6','16 A','Chaudière'],['DJ7','16 A','3 prises'],['DJ8','16 A','Réserve'],['DJ9','10 A','Éclairage, 3 points'],['DJ10','10 A','Éclairage, 6 points']];
+  $('#breakers').innerHTML=BRK.map(function(b){return '<button class="brk" aria-pressed="true" aria-label="'+b[0]+', '+b[1]+', '+b[2]+'"><b>'+b[0]+'</b><i></i><strong>'+b[1]+'</strong><span>'+b[2]+'</span></button>'}).join('');
+  $('#breakers').addEventListener('click',function(e){var b=e.target.closest('.brk');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+  /* linkedin (shown once the profile address is set) */
+  if(LINKEDIN){$('#social').hidden=false;$('#liLink').href=LINKEDIN}
+  show();prog();
+  if(reduce){waves(0);S=fit(sc);scope(0);$('#sRaw').addEventListener('click',function(){mix=0;S=fit(sc);scope(0)});$('#sFil').addEventListener('click',function(){mix=1;S=fit(sc);scope(0)})}
+  else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
